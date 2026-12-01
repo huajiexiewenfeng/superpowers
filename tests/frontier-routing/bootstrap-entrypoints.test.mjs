@@ -75,14 +75,12 @@ test('known missing and stale references remain explicit rather than silently be
     assert.ok(missing.evidenced_by.length > 0);
   }
 
-  const missingPaths = new Set(inventory.known_missing_paths.map(({ path }) => path));
-  for (const required of [
-    '.antigravity-plugin/install.sh',
+  for (const restored of [
+    '.antigravity-plugin/plugin.json',
     'skills/using-superpowers/references/claude-code-tools.md',
-    'skills/using-superpowers/references/copilot-tools.md',
     'skills/using-superpowers/references/gemini-tools.md',
   ]) {
-    assert.ok(missingPaths.has(required), `missing stale-path record: ${required}`);
+    assert.ok(existsSync(resolve(repoRoot, restored)), 'missing v7.0.2 source: ' + restored);
   }
 });
 
@@ -96,7 +94,7 @@ test('critical harness-specific controls and loading-shape differences are prese
   assert.equal(byId.get('pi-session-context').loading_shape, 'body_without_frontmatter');
   assert.equal(byId.get('kimi-native-session-start').loading_shape, 'native_skill_loading');
   assert.equal(byId.get('codex-native-discovery').loading_shape, 'native_skill_discovery_no_bootstrap');
-  assert.equal(byId.get('gemini-context-legacy').support_status, 'legacy_eol');
+  assert.equal(byId.get('gemini-context').support_status, 'supported');
 
   const codexManifest = JSON.parse(await readFile(resolve(repoRoot, '.codex-plugin/plugin.json'), 'utf8'));
   assert.deepEqual(codexManifest.hooks, {}, 'Codex hooks must remain an explicit empty object');

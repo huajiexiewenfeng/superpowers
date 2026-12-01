@@ -52,19 +52,19 @@ test('full compatibility section preserves routing, checklist, and representativ
   }
 });
 
-test('Task 2 does not rewrite representative downstream workflow Skills', async () => {
+test('downstream workflow skills match the merged v7.0.2 fork sources', async () => {
   const expected = {
-    'skills/brainstorming/SKILL.md': 'e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d',
-    'skills/writing-plans/SKILL.md': '272e1af349f5062c28dc282b3e21b220d58d683a7314a10c455b7432ec91d845',
-    'skills/test-driven-development/SKILL.md': 'b5b4717b8b761cce15a6cfe9022e33fd959e0894c0c39d72c9cb49c23486c10e',
-    'skills/systematic-debugging/SKILL.md': '3b20719eca4f0461cb51a195221320d775dcf03b6859271066a03a5132a6ce7a',
-    'skills/requesting-code-review/SKILL.md': '1017ccdd5bc61fab67c654cf118cbdb520464b313073a0a6b9a6b9aa647a3ad6',
-    'skills/receiving-code-review/SKILL.md': '647036bbdab7bf2317e14e079595e984c9030f64295e2b4c0fb57dbeb48f25dd',
-    'skills/verification-before-completion/SKILL.md': 'ea52d15aabaf72bc6b558efe2c126f161b53961090ddcd712000273bfe8c7b6c',
+    'skills/brainstorming/SKILL.md': '19fee41fb4e4375d88b76155c7a4f2d73aebdf34175458fbf21eda973fa5bfe6',
+    'skills/writing-plans/SKILL.md': 'a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a',
+    'skills/test-driven-development/SKILL.md': '64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d',
+    'skills/systematic-debugging/SKILL.md': '51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202',
+    'skills/requesting-code-review/SKILL.md': '2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc',
+    'skills/receiving-code-review/SKILL.md': '091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438',
+    'skills/verification-before-completion/SKILL.md': '104eb674f1f3c3e27183b90f0facef90bc95afe14e55e37fcd25bc6305799da9',
   };
 
   for (const [path, hash] of Object.entries(expected)) {
-    assert.equal(await sha256(path), hash, `Task 2 changed downstream Skill bytes: ${path}`);
+    assert.equal(await sha256(path), hash, `Downstream skill source drift: ${path}`);
   }
 });
 
@@ -79,7 +79,7 @@ test('bootstrap entrypoint loading shapes remain explicit after the router sourc
   assert.equal(byId.get('pi-session-context').loading_shape, 'body_without_frontmatter');
   assert.equal(byId.get('kimi-native-session-start').loading_shape, 'native_skill_loading');
   assert.equal(byId.get('codex-native-discovery').loading_shape, 'native_skill_discovery_no_bootstrap');
-  assert.equal(byId.get('gemini-context-legacy').support_status, 'legacy_eol');
+  assert.equal(byId.get('gemini-context').support_status, 'supported');
 });
 
 test('OpenCode marker prevents duplicate injection when transformed messages are reused', async () => {

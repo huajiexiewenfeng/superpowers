@@ -1,11 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "captured_at": "2026-07-26T00:00:00+08:00",
-  "captured_from_commit": "341086576fc8f7aebf0e1baa80be40611bff5eae",
-  "candidate_state": "global_owner_default_working_tree_against_captured_commit",
+  "captured_at": "2026-12-01",
+  "captured_from_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+  "candidate_state": "v7.0.2_with_fork_owner_routing",
+  "scope": "Frontier entrypoints from the July inventory, rebound to the merged sources. The Task 2 and Task 2a results describe the original July runs.",
   "canonical_bootstrap_source": {
     "path": "skills/using-superpowers/SKILL.md",
-    "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69"
+    "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c"
   },
   "global_config_resolver_source": {
     "path": "skills/using-superpowers/scripts/resolve-config.mjs",
@@ -61,7 +62,7 @@
   "distribution_manifests": [
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "ff3f151a5a3adfdaaf9995642ac0433f4b1282f0c7a2882373bb5b7b0c3922e8",
+      "sha256": "04015bf36c0c8e475e61509f4c0c2e72838abb1b6ab70a2c44f04be4317f79fa",
       "purpose": "Claude marketplace distribution metadata pointing at the plugin root.",
       "injects_runtime_context": false,
       "runtime_registration_owner": ".claude-plugin/plugin.json plus implicit root hook discovery"
@@ -75,7 +76,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "c070d76630332e2c7d358047ba650ad88e0db76a6497f68ce79f87d51839af6f",
+      "sha256": "49004c08be59f027bf23a500d57ab1ba6a288deb5697d3cbd743432cf4a42059",
       "purpose": "Package distribution metadata registering OpenCode main and Pi extensions and Skills.",
       "injects_runtime_context": false,
       "runtime_registration_owner": ".opencode/plugins/superpowers.js and .pi/extensions/superpowers.ts"
@@ -97,53 +98,53 @@
   "router_source_bindings": {
     "claude-code-session-start": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "full_skill_with_frontmatter"
     },
     "cursor-session-start": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "full_skill_with_frontmatter"
     },
     "copilot-cli-session-start": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "full_skill_with_frontmatter"
     },
     "factory-droid-shared-hook": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "full_skill_with_frontmatter"
     },
-    "antigravity-shared-hook": {
+    "antigravity-native-discovery": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
-      "loading_shape": "full_skill_with_frontmatter"
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
+      "loading_shape": "native_skill_discovery"
     },
     "opencode-first-user-message": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "body_without_frontmatter"
     },
     "pi-session-context": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "body_without_frontmatter"
     },
     "kimi-native-session-start": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "native_skill_loading"
     },
     "codex-native-discovery": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
       "loading_shape": "native_skill_discovery_no_bootstrap"
     },
-    "gemini-context-legacy": {
+    "gemini-context": {
       "path": "skills/using-superpowers/SKILL.md",
-      "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
-      "loading_shape": "legacy_context_include_with_missing_mapping"
+      "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
+      "loading_shape": "context_file_with_skill_and_tool_mapping"
     }
   },
   "global_config_entrypoint_bindings": {
@@ -163,8 +164,8 @@
       "mode": "direct_bootstrap_injection",
       "resolver_path": "skills/using-superpowers/scripts/resolve-config.mjs"
     },
-    "antigravity-shared-hook": {
-      "mode": "direct_bootstrap_injection",
+    "antigravity-native-discovery": {
+      "mode": "native_skill_resolution",
       "resolver_path": "skills/using-superpowers/scripts/resolve-config.mjs"
     },
     "opencode-first-user-message": {
@@ -183,8 +184,8 @@
       "mode": "native_skill_resolution",
       "resolver_path": "skills/using-superpowers/scripts/resolve-config.mjs"
     },
-    "gemini-context-legacy": {
-      "mode": "legacy_skill_resolution_unverified",
+    "gemini-context": {
+      "mode": "native_skill_resolution",
       "resolver_path": "skills/using-superpowers/scripts/resolve-config.mjs"
     }
   },
@@ -209,10 +210,10 @@
       "known_gaps": ["No live Claude Code test proves root hook auto-discovery and the final injected context."],
       "evidence_owner": "Claude integration maintainers",
       "source_hashes": {
-        ".claude-plugin/plugin.json": "475eecc40b42606656129d43d24c3ad9bedf43faeb3a85a8238988d59982f0da",
-        "hooks/hooks.json": "01616c57b96cc234cc984e77d2fc241dfd0e0bfacda54fe54589cd669a0d998e",
-        "hooks/run-hook.cmd": "d3d9c6199678dab2858e60509dde5e7414f13c2a2b5e48a38b1d368b6e1d6abb",
-        "hooks/session-start": "6e06646ad76f095596794bc88117d394e79700991c6c862dbb50cf6a182c3af6"
+        ".claude-plugin/plugin.json": "6728b554d1aaf9235f7981c7838a32f50c191297284af97f4c2a808155f7c399",
+        "hooks/hooks.json": "19fa1af26a0ed32bfabee6c4d744e5447ea3bdf769efceba9e268f2d9f6dc263",
+        "hooks/run-hook.cmd": "324b298bd370d6f3ea71c165e0b732d5678e5cff68d0d7f7e47c13bc2cb2559a",
+        "hooks/session-start": "cb58cc426e95774421e9b5e891821535c8db1f321f7956ea6ce8593247766aa3"
       }
     },
     {
@@ -235,10 +236,10 @@
       "known_gaps": ["No live Cursor test proves manifest wiring and the final context payload."],
       "evidence_owner": "Cursor integration maintainers",
       "source_hashes": {
-        ".cursor-plugin/plugin.json": "9fe248cc983544d6e265bca2d512bd07b908ce81f29c841ffcb86a76c29dbf79",
+        ".cursor-plugin/plugin.json": "e74bbc3086286fec5595e3adc35f3c340ec255508afdf5030dd617a6a850afea",
         "hooks/hooks-cursor.json": "53d8ceb3ff5d8bb1c4f283f238cc868b8c1af22e40a3ac30f6d6e4173effefbd",
-        "hooks/run-hook.cmd": "d3d9c6199678dab2858e60509dde5e7414f13c2a2b5e48a38b1d368b6e1d6abb",
-        "hooks/session-start": "6e06646ad76f095596794bc88117d394e79700991c6c862dbb50cf6a182c3af6"
+        "hooks/run-hook.cmd": "324b298bd370d6f3ea71c165e0b732d5678e5cff68d0d7f7e47c13bc2cb2559a",
+        "hooks/session-start": "cb58cc426e95774421e9b5e891821535c8db1f321f7956ea6ce8593247766aa3"
       }
     },
     {
@@ -261,9 +262,9 @@
       "known_gaps": ["No live Copilot CLI event-delivery test is present.", "The documented Copilot tool mapping reference is missing."],
       "evidence_owner": "Copilot CLI integration maintainers",
       "source_hashes": {
-        ".claude-plugin/plugin.json": "475eecc40b42606656129d43d24c3ad9bedf43faeb3a85a8238988d59982f0da",
-        "hooks/hooks.json": "01616c57b96cc234cc984e77d2fc241dfd0e0bfacda54fe54589cd669a0d998e",
-        "hooks/session-start": "6e06646ad76f095596794bc88117d394e79700991c6c862dbb50cf6a182c3af6"
+        ".claude-plugin/plugin.json": "6728b554d1aaf9235f7981c7838a32f50c191297284af97f4c2a808155f7c399",
+        "hooks/hooks.json": "19fa1af26a0ed32bfabee6c4d744e5447ea3bdf769efceba9e268f2d9f6dc263",
+        "hooks/session-start": "cb58cc426e95774421e9b5e891821535c8db1f321f7956ea6ce8593247766aa3"
       }
     },
     {
@@ -286,41 +287,35 @@
       "known_gaps": ["No Factory-specific manifest or live host test is present."],
       "evidence_owner": "Shared Claude-compatible integration maintainers",
       "source_hashes": {
-        "README.md": "993584ac25724e9dcb1639b12850d922ca8c21a4456bc7edbb1c5cc24456540e",
-        ".claude-plugin/plugin.json": "475eecc40b42606656129d43d24c3ad9bedf43faeb3a85a8238988d59982f0da",
-        "hooks/hooks.json": "01616c57b96cc234cc984e77d2fc241dfd0e0bfacda54fe54589cd669a0d998e",
-        "hooks/session-start": "6e06646ad76f095596794bc88117d394e79700991c6c862dbb50cf6a182c3af6"
+        "README.md": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7",
+        ".claude-plugin/plugin.json": "6728b554d1aaf9235f7981c7838a32f50c191297284af97f4c2a808155f7c399",
+        "hooks/hooks.json": "19fa1af26a0ed32bfabee6c4d744e5447ea3bdf769efceba9e268f2d9f6dc263",
+        "hooks/session-start": "cb58cc426e95774421e9b5e891821535c8db1f321f7956ea6ce8593247766aa3"
       }
     },
     {
-      "id": "antigravity-shared-hook",
+      "id": "antigravity-native-discovery",
       "harness": "Antigravity",
-      "support_status": "documented_shared_path",
+      "support_status": "supported",
       "selected_for_promotion": false,
-      "registration_mode": "documented_shared_hook_without_installer",
-      "registration_paths": ["README.md", "docs/porting-to-a-new-harness.md"],
-      "entrypoint_paths": ["hooks/hooks.json", "hooks/session-start"],
-      "loading_shape": "full_skill_with_frontmatter",
-      "injection_events": ["session_start"],
-      "cache_behavior": "The documented shared script reads the Skill source at invocation time.",
-      "dedup_behavior": "No Antigravity-specific duplicate guard exists in this repository.",
-      "missing_source_behavior": "The shared script reports missing source as context and exits successfully.",
-      "enforcement_boundary": "Only a documented compatibility path exists; registration behavior is not proven.",
-      "failure_mode": "fail_open",
+      "registration_mode": "native_marketplace_skill_discovery",
+      "registration_paths": [".antigravity-plugin/plugin.json"],
+      "entrypoint_paths": ["skills/using-superpowers/SKILL.md"],
+      "loading_shape": "native_skill_discovery",
+      "injection_events": ["native_skill_match"],
+      "cache_behavior": "Skill discovery and caching belong to Antigravity.",
+      "dedup_behavior": "The marketplace manifest registers no SessionStart hook.",
+      "missing_source_behavior": "Discovery requires an installed skill.",
+      "enforcement_boundary": "Skill selection and permissions are host-owned.",
+      "failure_mode": "report_only",
       "test_status": "static_only",
-      "evidence_paths": ["README.md", "RELEASE-NOTES.md", "docs/porting-to-a-new-harness.md"],
-      "known_gaps": [
-        "The documented .antigravity-plugin/install.sh path does not exist.",
-        "No Antigravity live or installer regression test is present.",
-        "The unchanged static mapping test currently fails because antigravity-tools.md does not document view_file as the Skill-read mechanism."
-      ],
+      "evidence_paths": ["README.md", "tests/antigravity/test-plugin-manifest.sh"],
+      "known_gaps": ["Live Antigravity selection was not exercised."],
       "evidence_owner": "Antigravity integration maintainers",
       "source_hashes": {
-        "README.md": "993584ac25724e9dcb1639b12850d922ca8c21a4456bc7edbb1c5cc24456540e",
-        "RELEASE-NOTES.md": "2f0f672dc2a1c58660c05e4356939d0ffc782c0421e149d48d1e2353b0489fe0",
-        "docs/porting-to-a-new-harness.md": "066e05d05eac48e6e6dab5bcd19f46d62090d5c4209669769716c441af6bc9fc",
-        "hooks/hooks.json": "01616c57b96cc234cc984e77d2fc241dfd0e0bfacda54fe54589cd669a0d998e",
-        "hooks/session-start": "6e06646ad76f095596794bc88117d394e79700991c6c862dbb50cf6a182c3af6"
+        ".antigravity-plugin/plugin.json": "47fe1ae9311cdf7a1136e2d39d74194ee2bc06d4b9fe2fe8d8652a265ca4a57a",
+        "README.md": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7",
+        "skills/using-superpowers/SKILL.md": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c"
       }
     },
     {
@@ -328,26 +323,23 @@
       "harness": "OpenCode",
       "support_status": "supported",
       "selected_for_promotion": false,
-      "registration_mode": "package_main_plugin_export",
+      "registration_mode": "v1_plugin_export_and_v2_setup",
       "registration_paths": ["package.json"],
       "entrypoint_paths": [".opencode/plugins/superpowers.js"],
       "loading_shape": "body_without_frontmatter",
-      "injection_events": ["first_user_message_transform"],
-      "cache_behavior": "The module caches the stripped bootstrap body after its first source read.",
-      "dedup_behavior": "A bootstrap marker prevents a second injection into the transformed message list.",
+      "injection_events": ["first_user_message_transform", "context", "compaction", "generate"],
+      "cache_behavior": "The module caches the bootstrap separately for each host tool mapping.",
+      "dedup_behavior": "A leading bootstrap marker prevents reinjection. A known child session skips the bootstrap.",
       "missing_source_behavior": "The loader caches a null result and returns the original messages unchanged.",
       "enforcement_boundary": "Message transformation supplies advisory context and does not constrain OpenCode tools.",
       "failure_mode": "fail_open",
       "test_status": "shared_script_only",
       "evidence_paths": [".opencode/plugins/superpowers.js", "tests/opencode/test-plugin-loading.sh"],
-      "known_gaps": [
-        "No live OpenCode host test feeds an already transformed conversation back through the plugin.",
-        "The repository plugin-loading test requires POSIX-compatible symlink behavior and fails in the current Windows/MSYS temporary directory; the separate caching check passes."
-      ],
+      "known_gaps": ["No live OpenCode host test feeds an already transformed conversation back through the plugin.", "The repository plugin-loading test requires POSIX-compatible symlink behavior and fails in the current Windows/MSYS temporary directory; the separate caching check passes."],
       "evidence_owner": "OpenCode integration maintainers",
       "source_hashes": {
-        "package.json": "c070d76630332e2c7d358047ba650ad88e0db76a6497f68ce79f87d51839af6f",
-        ".opencode/plugins/superpowers.js": "a452d14074937b05ef9f6ddea7a68bfdebd90fedcf73fb84b7a25cea8544c367"
+        "package.json": "49004c08be59f027bf23a500d57ab1ba6a288deb5697d3cbd743432cf4a42059",
+        ".opencode/plugins/superpowers.js": "0907312051d072e08faa23f6c57e2373bbb16d9c1d8aae73036806b6b6782662"
       }
     },
     {
@@ -359,22 +351,19 @@
       "registration_paths": ["package.json"],
       "entrypoint_paths": [".pi/extensions/superpowers.ts"],
       "loading_shape": "body_without_frontmatter",
-      "injection_events": ["session_start", "post_compaction"],
-      "cache_behavior": "The extension caches the stripped bootstrap body after the first read.",
+      "injection_events": ["provider_context"],
+      "cache_behavior": "The body is cached and injected on each provider request.",
       "dedup_behavior": "A context marker prevents duplicate injection within the same context reconstruction.",
       "missing_source_behavior": "The extension skips injection when the source cannot be read.",
       "enforcement_boundary": "Extension context is advisory; Pi tool permissions remain external.",
       "failure_mode": "fail_open",
       "test_status": "shared_script_only",
       "evidence_paths": [".pi/extensions/superpowers.ts", "tests/pi/test-pi-extension.mjs"],
-      "known_gaps": [
-        "Tests mock the extension API rather than running a live Pi session.",
-        "The current Node 22 run requires experimental TypeScript stripping and passes five lifecycle checks, but the pi-tools mapping assertion fails because the reference does not contain the expected lowercase write mapping."
-      ],
+      "known_gaps": ["Extension tests use a mock Pi API."],
       "evidence_owner": "Pi integration maintainers",
       "source_hashes": {
-        "package.json": "c070d76630332e2c7d358047ba650ad88e0db76a6497f68ce79f87d51839af6f",
-        ".pi/extensions/superpowers.ts": "0bc26382f722249e812b6829f51ef0a4be3a9465ef3d6570c3c359bf07eda045"
+        "package.json": "49004c08be59f027bf23a500d57ab1ba6a288deb5697d3cbd743432cf4a42059",
+        ".pi/extensions/superpowers.ts": "4e03d0fb5b37c780ed5cea442cce557789e4c197bc4374f741c71c73e257628a"
       }
     },
     {
@@ -397,7 +386,7 @@
       "known_gaps": ["No live Kimi session confirms the loaded bytes, caching, or missing-source behavior."],
       "evidence_owner": "Kimi integration maintainers",
       "source_hashes": {
-        ".kimi-plugin/plugin.json": "ff6ec089586c6cec64326c01f014227fbe7429064216ce85e7ba04978167e647"
+        ".kimi-plugin/plugin.json": "fd150224125adf931a839b210adeff56a36ce7937c67916da93c7da428d22e44"
       }
     },
     {
@@ -420,67 +409,35 @@
       "known_gaps": ["No live Codex test proves discovery, selection, and the empty-hooks negative control together."],
       "evidence_owner": "Codex integration maintainers",
       "source_hashes": {
-        ".codex-plugin/plugin.json": "50ce01aeec3a3b13540ea43e196c25fee820739d7dbae7c52f4e7a2168b7a09f"
+        ".codex-plugin/plugin.json": "925b862a7ee38f170f4595a33a1d3c1cecd5e944f271b30d98efa55919febab0"
       }
     },
     {
-      "id": "gemini-context-legacy",
+      "id": "gemini-context",
       "harness": "Gemini CLI",
-      "support_status": "legacy_eol",
+      "support_status": "supported",
       "selected_for_promotion": false,
-      "registration_mode": "legacy_extension_context_file",
+      "registration_mode": "extension_context_file",
       "registration_paths": ["gemini-extension.json"],
       "entrypoint_paths": ["GEMINI.md"],
-      "loading_shape": "legacy_context_include_with_missing_mapping",
-      "injection_events": ["legacy_context_load"],
-      "cache_behavior": "Legacy host behavior is not verified in the repository.",
-      "dedup_behavior": "Legacy host behavior is not verified in the repository.",
-      "missing_source_behavior": "GEMINI.md references a missing tool-mapping file, so the complete legacy context cannot be assembled as documented.",
-      "enforcement_boundary": "Legacy documentation only; no current runtime enforcement claim is made.",
+      "loading_shape": "context_file_with_skill_and_tool_mapping",
+      "injection_events": ["extension_context_load"],
+      "cache_behavior": "Gemini manages extension context.",
+      "dedup_behavior": "GEMINI.md includes the router and its tool mapping once.",
+      "missing_source_behavior": "The extension context references both files directly.",
+      "enforcement_boundary": "Gemini supplies context and owns tool permissions.",
       "failure_mode": "report_only",
-      "test_status": "legacy_unverified",
-      "evidence_paths": ["gemini-extension.json", "GEMINI.md", "RELEASE-NOTES.md"],
-      "known_gaps": ["skills/using-superpowers/references/gemini-tools.md is missing.", "The integration is end-of-life and has no supported runtime regression."],
-      "evidence_owner": "Legacy integration archive maintainers",
+      "test_status": "static_only",
+      "evidence_paths": ["gemini-extension.json", "GEMINI.md", "skills/using-superpowers/references/gemini-tools.md"],
+      "known_gaps": ["Live Gemini context loading was not exercised."],
+      "evidence_owner": "Gemini integration maintainers",
       "source_hashes": {
-        "gemini-extension.json": "84bdec8d80f73c228b401502cebb9ef467476a56fef93bbe532ad74dd63072e2",
+        "gemini-extension.json": "acb18fa699f7e1b313ef46df10cea32904ea3681b833d6ef068ed87fb00f39b7",
         "GEMINI.md": "0823da8b7277f8b623746d57c0bee75fda02e4c832fe57843e644d0fe633abbc",
-        "RELEASE-NOTES.md": "2f0f672dc2a1c58660c05e4356939d0ffc782c0421e149d48d1e2353b0489fe0"
+        "skills/using-superpowers/references/gemini-tools.md": "62b9157bcb0ee3c6784e3d0da0798ddfa5872f9e0c34bea48f3079dabea71965"
       }
     }
   ],
-  "known_missing_paths": [
-    {
-      "path": ".antigravity-plugin/install.sh",
-      "reason": "Documentation names an Antigravity installer that is absent from the captured repository.",
-      "evidenced_by": ["README.md", "docs/porting-to-a-new-harness.md"]
-    },
-    {
-      "path": "skills/using-superpowers/references/claude-code-tools.md",
-      "reason": "Porting documentation references a Claude Code tool mapping that is absent.",
-      "evidenced_by": ["docs/porting-to-a-new-harness.md"]
-    },
-    {
-      "path": "skills/using-superpowers/references/copilot-tools.md",
-      "reason": "Porting documentation references a Copilot tool mapping that is absent.",
-      "evidenced_by": ["docs/porting-to-a-new-harness.md"]
-    },
-    {
-      "path": "skills/using-superpowers/references/gemini-tools.md",
-      "reason": "GEMINI.md and porting documentation reference a Gemini tool mapping that is absent.",
-      "evidenced_by": ["GEMINI.md", "docs/porting-to-a-new-harness.md"]
-    }
-  ],
-  "stale_documentation": [
-    {
-      "path": "docs/porting-to-a-new-harness.md",
-      "claim": "Per-harness tool-mapping references exist under using-superpowers/references.",
-      "observed_gap": "Claude Code, Copilot, and Gemini mapping files named by the document are absent."
-    },
-    {
-      "path": "README.md",
-      "claim": "Antigravity has a repository installer path.",
-      "observed_gap": "The named .antigravity-plugin/install.sh file is absent."
-    }
-  ]
+  "known_missing_paths": [],
+  "stale_documentation": []
 }

@@ -3,7 +3,7 @@
   "captured_at": "2026-07-20T10:00:16.5113627+08:00",
   "baseline_commit": "e221c35624d9082c6984a92e6c5c7b9db259c5d0",
   "task2_parent_commit": "62a28b96406d2bf44d0bdc0cc4f896aaef91f09c",
-  "current_router_sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+  "current_router_sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
   "retirement_unit": "component",
   "phase1_target_component_ids": [
     "brainstorming.universal_design_gate",
@@ -46,7 +46,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "<SUBAGENT-STOP>"
       }
     },
@@ -202,7 +202,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, and direct requests) take precedence over skills"
       }
     },
@@ -241,7 +241,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "## Platform Adaptation"
       }
     },
@@ -285,7 +285,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "For `high_risk`, or when high-risk classification cannot be ruled out"
       },
       "design_reference": "docs/superpowers/specs/2026-07-19-frontier-model-workflow-optimization-design.md#5-proposed-routing-controls"
@@ -325,7 +325,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "Honor an explicit `superpowers=full`, `superpowers=frontier`, or `superpowers=off` directive."
       },
       "design_reference": "docs/superpowers/specs/2026-07-19-frontier-model-workflow-optimization-design.md#5-proposed-routing-controls"
@@ -365,7 +365,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "`no_advisory_workflow` is a valid result"
       },
       "design_reference": "docs/superpowers/specs/2026-07-19-frontier-model-workflow-optimization-design.md#5-proposed-routing-controls"
@@ -405,7 +405,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "load applicable operational Skills that contain required facts, procedures, tools, state, or policy gates;"
       }
     },
@@ -444,7 +444,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/using-superpowers/SKILL.md",
-        "sha256": "ce7c41f01efffe3c42467f138b3e61013e54d6dc4dd593fc0c5ca14304c0ab69",
+        "sha256": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c",
         "selector": "Fall back to `full` when configuration or capability evidence is unknown."
       }
     },
@@ -500,7 +500,7 @@
         "capability_enabled": "A design checkpoint before creative implementation."
       },
       "activation": {
-        "mandatory_when": "The baseline applies the design gate to every project regardless of scope."
+        "mandatory_when": "The route selects implementation design or the user explicitly requests it. Existing approval covers the same design and scope."
       },
       "enforcement": {
         "mechanism": "prompt_text",
@@ -522,8 +522,8 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/brainstorming/SKILL.md",
-        "sha256": "e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d",
-        "selector": "This applies to EVERY project regardless of perceived simplicity."
+        "sha256": "19fee41fb4e4375d88b76155c7a4f2d73aebdf34175458fbf21eda973fa5bfe6",
+        "selector": "Use the route from `using-superpowers` or an explicit design request."
       }
     },
     {
@@ -561,8 +561,8 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/brainstorming/SKILL.md",
-        "sha256": "e14914605f640e0841758e45d0ab2a53243b59b921f929e47921c99668f2e61d",
-        "selector": "ask questions one at a time to refine the idea"
+        "sha256": "19fee41fb4e4375d88b76155c7a4f2d73aebdf34175458fbf21eda973fa5bfe6",
+        "selector": "Ask a question only when the answer would change what gets built"
       }
     },
     {
@@ -574,8 +574,8 @@
       "lifecycle": "compensatory_shell",
       "binding": "mandatory",
       "purpose": {
-        "failure_prevented": "An implementation plan leaves too much implicit for a weak executor.",
-        "capability_enabled": "Highly explicit, serial execution instructions."
+        "failure_prevented": "A plan leaves the intended interface or the expected result implicit.",
+        "capability_enabled": "Each implementation step has one checkable result."
       },
       "activation": {
         "mandatory_when": "The baseline writing-plans workflow is selected."
@@ -600,8 +600,8 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/writing-plans/SKILL.md",
-        "sha256": "272e1af349f5062c28dc282b3e21b220d58d683a7314a10c455b7432ec91d845",
-        "selector": "Each step is one action (2-5 minutes):"
+        "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+        "selector": "Each step is one action with a checkable result:"
       }
     },
     {
@@ -639,7 +639,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/writing-plans/SKILL.md",
-        "sha256": "272e1af349f5062c28dc282b3e21b220d58d683a7314a10c455b7432ec91d845",
+        "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
         "selector": "## Global Constraints"
       }
     },
@@ -678,7 +678,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/test-driven-development/SKILL.md",
-        "sha256": "b5b4717b8b761cce15a6cfe9022e33fd959e0894c0c39d72c9cb49c23486c10e",
+        "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
         "selector": "**Always:**"
       }
     },
@@ -717,7 +717,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/test-driven-development/SKILL.md",
-        "sha256": "b5b4717b8b761cce15a6cfe9022e33fd959e0894c0c39d72c9cb49c23486c10e",
+        "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
         "selector": "Write the test first. Watch it fail. Write minimal code to pass."
       }
     },
@@ -731,7 +731,7 @@
       "binding": "mandatory",
       "purpose": {
         "failure_prevented": "A completion or correctness claim is made from stale, partial, or inferred evidence.",
-        "capability_enabled": "A fresh, inspectable basis for completion claims."
+        "capability_enabled": "Inspectable evidence for the claimed revision, inputs, and environment."
       },
       "activation": {
         "mandatory_when": "The agent is about to claim completion, correctness, passing status, or successful delivery."
@@ -756,8 +756,8 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/verification-before-completion/SKILL.md",
-        "sha256": "ea52d15aabaf72bc6b558efe2c126f161b53961090ddcd712000273bfe8c7b6c",
-        "selector": "NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE"
+        "sha256": "104eb674f1f3c3e27183b90f0facef90bc95afe14e55e37fcd25bc6305799da9",
+        "selector": "Claims require observed evidence for the exact result being claimed."
       }
     }
   ]

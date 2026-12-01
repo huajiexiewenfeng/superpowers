@@ -13,3 +13,9 @@ triage/
 evals/
 !docs/superpowers/evals/
 !docs/superpowers/evals/**
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/

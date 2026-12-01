@@ -9,6 +9,7 @@ FAILURES=0
 TEST_ROOT="$(mktemp -d)"
 
 cleanup() {
+  git -C "$REPO_ROOT" worktree remove --force "$TEST_ROOT/linked-worktree" >/dev/null 2>&1 || true
   rm -rf "$TEST_ROOT"
 }
 trap cleanup EXIT
@@ -138,6 +139,8 @@ archive="$TEST_ROOT/superpowers"
 tar_archive="$TEST_ROOT/superpowers.tar.gz"
 extracted="$TEST_ROOT/extracted"
 tar_extracted="$TEST_ROOT/tar-extracted"
+worktree_archive="$TEST_ROOT/superpowers-from-worktree.zip"
+linked_worktree="$TEST_ROOT/linked-worktree"
 write_metadata_fixture "$metadata_source"
 
 source_hooks="$(python3 -c 'import json; print(json.load(open("'"$REPO_ROOT"'/.codex-plugin/plugin.json")).get("hooks"))')"
@@ -159,6 +162,25 @@ fi
 assert_contains "$output" "Archive:" "reports archive path"
 assert_contains "$output" "Format:  zip" "reports default zip format"
 assert_contains "$output" "SHA-256:" "reports archive checksum"
+
+if git -C "$REPO_ROOT" worktree add -q --detach "$linked_worktree" HEAD >/dev/null 2>&1; then
+  # The worktree is checked out at HEAD, so copy in the script under test
+  # (it may have uncommitted edits); that dirties the tree, hence --allow-dirty.
+  cp "$SCRIPT_UNDER_TEST" "$linked_worktree/scripts/package-codex-plugin.sh"
+  if output="$("$linked_worktree/scripts/package-codex-plugin.sh" --allow-dirty --metadata-source "$metadata_source" --output "$worktree_archive" 2>&1)"; then
+    pass "package script accepts a linked worktree checkout"
+  else
+    fail "package script accepts a linked worktree checkout"
+    printf '%s\n' "$output" | sed 's/^/      /'
+  fi
+  if [[ -f "$worktree_archive" ]]; then
+    pass "package script writes archive from a linked worktree"
+  else
+    fail "package script writes archive from a linked worktree"
+  fi
+else
+  fail "create linked worktree fixture"
+fi
 
 extract_archive "$archive" "$extracted"
 
@@ -210,8 +232,13 @@ assert_equals "$tar_archive_paths" "$archive_paths" "zip and tar.gz archives con
 tar_task_brief_mode="$(tar -tzvf "$tar_archive" skills/subagent-driven-development/scripts/task-brief | awk '{print $1}')"
 assert_equals "$tar_task_brief_mode" "-rwxr-xr-x" "tar.gz archive preserves executable script mode"
 
-tar_metadata_times="$(tar -tzvf "$tar_archive" | awk '{print $6, $7, $8}' | sort -u)"
-assert_equals "$tar_metadata_times" "Dec 31 1969" "tar.gz archive normalizes entry timestamps"
+tar_metadata_times="$(python3 - "$tar_archive" <<'PY'
+import sys, tarfile
+with tarfile.open(sys.argv[1]) as archive:
+    print(sorted({member.mtime for member in archive.getmembers()}))
+PY
+)"
+assert_equals "$tar_metadata_times" "[0]" "tar.gz archive normalizes entry timestamps"
 
 metadata_archive="$TEST_ROOT/metadata-source.tar.gz"
 metadata_zip="$TEST_ROOT/metadata-source.zip"
