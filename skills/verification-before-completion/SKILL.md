@@ -1,139 +1,66 @@
 ---
 name: verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+description: Use before claiming work is complete, fixed or passing, or when assessing whether existing verification evidence supports a commit, handoff or delivery.
 ---
 
 # Verification Before Completion
 
-## Overview
+Claims require observed evidence for the exact result being claimed. Confidence,
+an agent's success report, or a plan to run checks is not verification.
 
-Claiming work is complete without verification is dishonesty, not efficiency.
+## Evidence validity, not message freshness
 
-**Core principle:** Evidence before claims, always.
+Reuse an observed successful check when its exact artifact/revision, relevant
+inputs, configuration and environment still match the claim, and no unresolved
+failure or contradictory evidence has appeared. Cite the actual command/result
+or retained evidence. A new message, reading this Skill, writing delivery notes,
+or preparing a final response does not by itself invalidate that evidence.
 
-**Violating the letter of this rule is violating the spirit of this rule.**
+If relevant code, dependencies, configuration, artifact contents or environment
+changed after the check, repeat the affected checks. When continuity cannot be
+established, inspect the smallest relevant evidence or rerun that check; disclose
+remaining uncertainty. Mutable service health or remote state needs an observation
+appropriate to the claim's time. An old success cannot prove current live health.
 
-## The Iron Law
+## Before a completion claim
 
-```
-NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
-```
+1. Identify the claim and the required evidence within the task's acceptance scope.
+2. Inspect existing results, including exit status, failures and tested scope.
+3. Establish whether those results still apply. Run missing or invalidated checks;
+   do not repeat valid checks merely for ceremony.
+4. Report what the evidence supports, plus relevant failures, skips and gaps.
+   Partial verification supports only a partial claim.
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+## Match checks to the work
 
-## The Gate Function
+| Claim | Evidence required |
+| --- | --- |
+| Tests passed | Actual test result with scope and no failures; not a build result |
+| Build succeeded | Successful build result for the claimed inputs/artifact |
+| Bug fixed | Check reproducing the original failure and passing after the change |
+| Regression test catches the bug | Observed red/green behavior, not merely a passing test |
+| Work accepted | Requirements checked and the designated reviewer's decision |
 
-```
-BEFORE claiming any status or expressing satisfaction:
+For an ordinary local test-image packaging request, check build/export success,
+the nonempty output artifact, and the intended image and archive name/version.
+Check explicitly requested platform/configuration once. Use a hash comparison
+when copy integrity or the delivery contract requires it; reuse the result for
+unchanged artifacts. Do not add unrelated business tests or deployments solely
+because the artifact is a container image. Production, security-sensitive and
+explicitly mandated gates remain in force.
 
-1. IDENTIFY: What command proves this claim?
-2. RUN: Execute the FULL command (fresh, complete)
-3. READ: Full output, check exit code, count failures
-4. VERIFY: Does output confirm the claim?
-   - If NO: State actual status with evidence
-   - If YES: State claim WITH evidence
-5. ONLY THEN: Make the claim
+## Handoffs and review
 
-Skip any step = lying, not verifying
-```
+Inspect another agent's actual changes and evidence rather than trusting its
+conclusion. Independent review does not require rerunning every command: inspect
+the evidence, then verify affected gaps or risks. Preserve explicit independent
+test requirements and designated acceptance ownership.
 
-## Common Failures
+Once an authorized deliverable is ready and the applicable checks pass, expose
+its exact path/version promptly. Separate artifact readiness from submission,
+notification and acceptance. Pending administrative handoff need not conceal a
+ready artifact, but an approval-gated artifact must not be described as approved
+or authorized for deployment.
 
-| Claim | Requires | Not Sufficient |
-|-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
-| Linter clean | Linter output: 0 errors | Partial check, extrapolation |
-| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
-| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
-| Regression test works | Red-green cycle verified | Test passes once |
-| Agent completed | VCS diff shows changes | Agent reports "success" |
-| Requirements met | Line-by-line checklist | Tests passing |
-
-## Red Flags - STOP
-
-- Using "should", "probably", "seems to"
-- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
-- About to commit/push/PR without verification
-- Trusting agent success reports
-- Relying on partial verification
-- Thinking "just this once"
-- Tired and wanting work over
-- **ANY wording implying success without having run verification**
-
-## Rationalization Prevention
-
-| Excuse | Reality |
-|--------|---------|
-| "Should work now" | RUN the verification |
-| "I'm confident" | Confidence ≠ evidence |
-| "Just this once" | No exceptions |
-| "Linter passed" | Linter ≠ compiler |
-| "Agent said success" | Verify independently |
-| "I'm tired" | Exhaustion ≠ excuse |
-| "Partial check is enough" | Partial proves nothing |
-| "Different words so rule doesn't apply" | Spirit over letter |
-
-## Key Patterns
-
-**Tests:**
-```
-✅ [Run test command] [See: 34/34 pass] "All tests pass"
-❌ "Should pass now" / "Looks correct"
-```
-
-**Regression tests (TDD Red-Green):**
-```
-✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
-❌ "I've written a regression test" (without red-green verification)
-```
-
-**Build:**
-```
-✅ [Run build] [See: exit 0] "Build passes"
-❌ "Linter passed" (linter doesn't check compilation)
-```
-
-**Requirements:**
-```
-✅ Re-read plan → Create checklist → Verify each → Report gaps or completion
-❌ "Tests pass, phase complete"
-```
-
-**Agent delegation:**
-```
-✅ Agent reports success → Check VCS diff → Verify changes → Report actual state
-❌ Trust agent report
-```
-
-## Why This Matters
-
-From 24 failure memories:
-- your human partner said "I don't believe you" - trust broken
-- Undefined functions shipped - would crash
-- Missing requirements shipped - incomplete features
-- Time wasted on false completion → redirect → rework
-- Violates: "Honesty is a core value. If you lie, you'll be replaced."
-
-## When To Apply
-
-**ALWAYS before:**
-- ANY variation of success/completion claims
-- ANY expression of satisfaction
-- ANY positive statement about work state
-- Committing, PR creation, task completion
-- Moving to next task
-- Delegating to agents
-
-**Rule applies to:**
-- Exact phrases
-- Paraphrases and synonyms
-- Implications of success
-- ANY communication suggesting completion/correctness
-
-## The Bottom Line
-
-**No shortcuts for verification.**
-
-Run the command. Read the output. THEN claim the result.
-
-This is non-negotiable.
+Do not claim tests passed when they were skipped, hide failed checks, reuse
+evidence from different inputs, or treat time pressure as proof of correctness.
