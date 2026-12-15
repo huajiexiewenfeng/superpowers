@@ -1,5 +1,9 @@
 # Superpowers
 
+> **Frontier fork · [frontier-v7.0.2-r2](https://github.com/huajiexiewenfeng/superpowers/releases/tag/frontier-v7.0.2-r2)** · Based on upstream v7.0.2. To use this fork in Codex, install the folders under `skills/` from this tag. The installation examples below describe upstream Superpowers.
+>
+> **Model compatibility** · Use `frontier` for models that can scope and verify routine work independently. Explicit TDD requests and higher-risk changes retain stronger checks. Try `full` for models that need more guidance. No minimum model version has been established. The A0 discussion-only routing case can still trigger brainstorming.
+
 Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
 
 ## Table of Contents

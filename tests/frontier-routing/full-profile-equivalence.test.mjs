@@ -52,11 +52,11 @@ test('full compatibility section preserves routing, checklist, and representativ
   }
 });
 
-test('downstream workflow skills match the merged v7.0.2 fork sources', async () => {
+test('downstream workflow skills match the reviewed fork sources including frontier verification', async () => {
   const expected = {
     'skills/brainstorming/SKILL.md': '19fee41fb4e4375d88b76155c7a4f2d73aebdf34175458fbf21eda973fa5bfe6',
-    'skills/writing-plans/SKILL.md': 'a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a',
-    'skills/test-driven-development/SKILL.md': '64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d',
+    'skills/writing-plans/SKILL.md': '8124c0b3aac4cd02bedf40ae7f2803794d5c64bb229ab57571fcfda4eec152a1',
+    'skills/test-driven-development/SKILL.md': '4645d8d9bf47c533638703c07c2ff0ad465926a9edfea30448d9404e33a5d5be',
     'skills/systematic-debugging/SKILL.md': '51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202',
     'skills/requesting-code-review/SKILL.md': '2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc',
     'skills/receiving-code-review/SKILL.md': '091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438',

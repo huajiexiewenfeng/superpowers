@@ -600,7 +600,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/writing-plans/SKILL.md",
-        "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+        "sha256": "8124c0b3aac4cd02bedf40ae7f2803794d5c64bb229ab57571fcfda4eec152a1",
         "selector": "Each step is one action with a checkable result:"
       }
     },
@@ -639,7 +639,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/writing-plans/SKILL.md",
-        "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+        "sha256": "8124c0b3aac4cd02bedf40ae7f2803794d5c64bb229ab57571fcfda4eec152a1",
         "selector": "## Global Constraints"
       }
     },
@@ -656,7 +656,7 @@
         "capability_enabled": "A uniform red-green-refactor discipline."
       },
       "activation": {
-        "mandatory_when": "The baseline treats all features, bug fixes, refactors, and behavior changes as TDD work."
+        "mandatory_when": "Full and unresolved profiles retain baseline TDD for all features, bug fixes, refactors, and behavior changes. Frontier honors required TDD and otherwise selects it per task."
       },
       "enforcement": {
         "mechanism": "prompt_text",
@@ -678,7 +678,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/test-driven-development/SKILL.md",
-        "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "sha256": "4645d8d9bf47c533638703c07c2ff0ad465926a9edfea30448d9404e33a5d5be",
         "selector": "**Always:**"
       }
     },
@@ -717,7 +717,7 @@
       "whole_skill_deletion_candidate": false,
       "source": {
         "path": "skills/test-driven-development/SKILL.md",
-        "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "sha256": "4645d8d9bf47c533638703c07c2ff0ad465926a9edfea30448d9404e33a5d5be",
         "selector": "Write the test first. Watch it fail. Write minimal code to pass."
       }
     },

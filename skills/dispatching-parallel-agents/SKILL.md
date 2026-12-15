@@ -61,7 +61,7 @@ Each agent gets:
 - **Specific scope:** One test file or subsystem
 - **Clear goal:** Make these tests pass
 - **Constraints:** Don't change other code
-- **Expected output:** Summary of what you found and fixed
+- **Expected output:** Findings, fixes, checks and raw results or accessible references
 
 ### 3. Dispatch in Parallel
 
@@ -81,8 +81,8 @@ Multiple dispatch calls in one response = parallel execution. One per response =
 When agents return:
 - Read each summary
 - Verify fixes don't conflict
-- Run full test suite
 - Integrate all changes
+- Verify the combined result as described below
 
 ## Agent Prompt Structure
 
@@ -163,5 +163,11 @@ Agent 3 → Fix tool-approval-race-conditions.test.ts
 After agents return:
 1. **Review each summary** - Understand what changed
 2. **Check for conflicts** - Did agents edit same code?
-3. **Run full suite** - Verify all fixes work together
+3. **Verify integration** — Only with `effective_profile=frontier`, apply
+   [frontier checks](../using-superpowers/references/frontier-checks.md).
+   Inspect diffs and raw worker results under superpowers:verification-before-completion.
+   Reuse valid evidence for independent paths. Verify interactions on the
+   integrated tree, including changed callers and contracts. Separate
+   branch passes cannot prove those interactions. Keep required reruns.
+   **Full** (also the fallback) — run the full test suite on the combined tree.
 4. **Spot check** - Agents can make systematic errors

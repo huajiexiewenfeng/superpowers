@@ -287,7 +287,7 @@
       "known_gaps": ["No Factory-specific manifest or live host test is present."],
       "evidence_owner": "Shared Claude-compatible integration maintainers",
       "source_hashes": {
-        "README.md": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7",
+        "README.md": "644166a3c4db1d8be68091e8e82db7f47d6f3464d8c4ecde78534f5305adda0c",
         ".claude-plugin/plugin.json": "6728b554d1aaf9235f7981c7838a32f50c191297284af97f4c2a808155f7c399",
         "hooks/hooks.json": "19fa1af26a0ed32bfabee6c4d744e5447ea3bdf769efceba9e268f2d9f6dc263",
         "hooks/session-start": "cb58cc426e95774421e9b5e891821535c8db1f321f7956ea6ce8593247766aa3"
@@ -314,7 +314,7 @@
       "evidence_owner": "Antigravity integration maintainers",
       "source_hashes": {
         ".antigravity-plugin/plugin.json": "47fe1ae9311cdf7a1136e2d39d74194ee2bc06d4b9fe2fe8d8652a265ca4a57a",
-        "README.md": "79f29f50c735862d2e304ea547b4c9aa67d9db6909ff6fb7b5ea922d7bcbc3e7",
+        "README.md": "644166a3c4db1d8be68091e8e82db7f47d6f3464d8c4ecde78534f5305adda0c",
         "skills/using-superpowers/SKILL.md": "a3e1d171cbd1ae7cd74dd96367a27810314e168ce0f795d8d440588d20c31f0c"
       }
     },

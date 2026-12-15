@@ -2,6 +2,11 @@
 
 Use this template when dispatching an implementer subagent.
 
+Only when the controller has resolved `effective_profile=frontier`, use
+[frontier checks](../using-superpowers/references/frontier-checks.md) to
+include the profile, TDD choice, affected paths and mandatory checks in
+Context. Pass the same requirements on redispatch. Otherwise retain full.
+
 ```
 Subagent (general-purpose):
   description: "Implement Task N: [task name]"
@@ -32,8 +37,10 @@ Subagent (general-purpose):
     ## Your Job
 
     Once you're clear on requirements:
-    1. Implement exactly what the task specifies
-    2. Write tests (following TDD if task says to)
+    1. Follow selected or required TDD from the start. In frontier,
+       use sufficient existing coverage or add checks for gaps.
+       In full or when unresolved, write tests as usual.
+    2. Implement exactly what the task specifies
     3. Verify implementation works
     4. Commit your work
     5. Self-review (see below)
@@ -44,8 +51,12 @@ Subagent (general-purpose):
     **While you work:** If you encounter something unexpected or unclear, **ask questions**.
     It's always OK to pause and clarify. Don't guess or make assumptions.
 
-    While iterating, run the focused test for what you're changing; run the
-    full suite once before committing, not after every edit.
+    While iterating, check what you change. Before committing:
+    - Frontier only when explicitly passed in Context — verify affected
+      behavior, boundaries, callers and required checks. Expand to a full
+      suite when mandated, broad or uncertain impact leaves a material gap,
+      or focused results suggest systemic regression. Honor explicit limits.
+    - Full or unresolved profile — run the full suite once before committing.
 
     ## You Do Not Dispatch Subagents
 
@@ -129,8 +140,9 @@ Subagent (general-purpose):
 
     Write your full report to [REPORT_FILE]:
     - What you implemented (or what you attempted, if blocked)
-    - What you tested and test results
-    - **TDD Evidence** (if TDD was required for this task):
+    - What you tested, command, exit status, relevant output or accessible
+      raw results, failures and gaps
+    - **TDD Evidence** (if TDD was selected or required for this task):
       - RED: command run, relevant failing output before implementation, and why the failure was expected
       - GREEN: command run and relevant passing output after implementation
     - Files changed

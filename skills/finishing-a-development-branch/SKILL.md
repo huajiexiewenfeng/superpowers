@@ -1,6 +1,6 @@
 ---
 name: finishing-a-development-branch
-description: Use when implementation is complete, all tests pass, and you need to decide how to integrate the work
+description: Use when implementation is complete, applicable checks pass, and you need to decide how to integrate the work
 ---
 
 # Finishing a Development Branch
@@ -12,6 +12,17 @@ description: Use when implementation is complete, all tests pass, and you need t
 **Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
 
 ## Step 1: Verify Tests
+
+**Frontier** (only `effective_profile=frontier`) — use
+[frontier checks](../using-superpowers/references/frontier-checks.md) and
+superpowers:verification-before-completion. Inspect raw evidence, including
+from a prior session, against the actual tree, inputs and acceptance scope.
+Reuse matching results. Run missing or affected checks and required reruns.
+Handoff alone requires no new run. If a required gate is unmet or a relevant
+failure unresolved, report it and stop before the menu. Disclose proven
+unrelated failures and gaps. Otherwise continue to Step 2.
+
+### Full (also the fallback)
 
 Run the project's full test suite (`npm test` / `cargo test` / `pytest` / `go test ./...`).
 
@@ -94,12 +105,14 @@ cd "$MAIN_ROOT"
 git checkout <base-branch>
 git pull
 git merge <feature-branch>
-
-# Verify tests on merged result
-<test command>
 ```
 
-If tests fail on the merged result: stop, leave the worktree and branch in
+Verify the **merged result** before cleanup. **Frontier** — compare the
+actual merged tree and inputs with the verified state. Recheck affected
+callers, interactions and gaps, plus mandatory reruns. **Full** — run
+the full test suite again. Apply the same stop conditions as Step 1.
+
+If verification fails on the merged result: stop, leave the worktree and branch in
 place, and investigate — nothing has been pushed, so the merge is local
 and recoverable.
 
@@ -213,13 +226,13 @@ place. If your platform provides a workspace-exit tool, use it.
 
 | Excuse | Reality |
 |--------|---------|
-| "Tests passed earlier this session" | Run the suite on the tree you are about to integrate. A green run only proves the tree it ran on. |
+| "Tests passed earlier this session" | Check scope and inputs under Step 1. A summary alone proves nothing. |
 | "They obviously want it merged" | Integration is your human partner's decision. Present the menu and wait. |
 | "They seem done with this feature — I'll offer to discard it" | The menu is complete as written. Discard happens only when your human partner asks for it in so many words. |
 | "'Yeah, get rid of it' counts as confirmation" | Only the typed word `discard` authorizes deletion. |
 | "The PR is up, so the worktree is clutter now" | PR feedback gets fixed in that worktree. It stays until the work lands. |
 | "This other worktree looks stale — I'll clean it too" | Clean up only worktrees under `.worktrees/` or `worktrees/`. Everything else belongs to the host. |
 | "Removal refused — `--force` is just finishing the cleanup" | The refusal means files exist only in that worktree. `--force` destroys them permanently. Show your human partner and ask. |
-| "The merged-result failure is probably flaky" | A failing merged result stops everything. Branch and worktree stay put while you investigate. |
+| "The merged-result failure is probably flaky" | Keep the branch and worktree while investigating unresolved failures. |
 | "The base branch is obviously main" | Confirm the fork point or ask. Merging into the wrong base is expensive to undo. |
 | "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on your human partner's explicit request. |

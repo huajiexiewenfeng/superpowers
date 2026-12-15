@@ -7,7 +7,16 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 ## Overview
 
-Write implementation plans for an engineer who has not seen this codebase or this spec. Assume they write idiomatic code in the project's language once they know the exact interface and the exact test, and that they will make a reasonable choice wherever the plan leaves one open. What they cannot know is what you decided: which files, which names and signatures, which values from the spec, which tests prove each task. Document those. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
+For `effective_profile=frontier`, check the request first. Stop at the requested
+stage for discussion, diagnosis or design alone. Reuse an executable plan after
+checking the repository, revision, dependencies, scope and acceptance. Simple
+authorized work needs no written plan unless required. For complex work, add
+only missing dependencies, ordering, risks and checks. Use the template below
+when creating a plan. Preserve required planning and review.
+
+Write for an engineer new to the codebase and spec. Assume idiomatic code.
+Give them the decisions they cannot infer — files, names, signatures, spec
+values and checks that prove each task. DRY. YAGNI. Frequent commits.
 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
@@ -42,6 +51,13 @@ independently testable deliverable.
 
 ## Step Granularity
 
+Only with `effective_profile=frontier`, use [frontier checks](../using-superpowers/references/frontier-checks.md)
+to choose TDD and verification scope per task. Without TDD, name the existing
+coverage or concrete check, the change and the expected result. Omit artificial
+RED steps and duplicate tests. Preserve required TDD, acceptance and reruns.
+
+Full (also the fallback) uses TDD. Example steps for a TDD task:
+
 **Each step is one action with a checkable result:**
 - "Write the failing test" - step
 - "Run it to make sure it fails" - step
@@ -52,6 +68,9 @@ independently testable deliverable.
 ## Plan Document Header
 
 **Every plan MUST start with this header:**
+
+In frontier, replace the worker instruction with the assigned owner and
+method, if known. A plan grants neither permission to execute nor to delegate.
 
 ```markdown
 # [Feature Name] Implementation Plan
@@ -83,13 +102,20 @@ reasonable person would expect, most likely first. The spec is a vision
 document: it says what the software must do, not everything it will
 meet, and its silence on an input is not permission for that input to
 break the program. Write the list here, once, with the spec in front of
-you. Then, for each line, add the test that pins it to the task that
-owns the code, in that task's own step style.]
+you. For each line, add the test to its owning task. In frontier, use
+existing coverage or a concrete alternative check where sufficient.]
 
 ---
 ```
 
 ## Task Structure
+
+Adapt this TDD example to the task. In frontier, reuse valid results under
+superpowers:verification-before-completion. For **frontier inline** execution only,
+schedule the final necessary check **after planned commits** via `task-done`
+in executing-plans. Do not pre-run that command on identical final inputs.
+Keep reproduction, RED/GREEN and required pre-commit checks in place. The
+final check may be a focused test. Other workflows keep their own runners.
 
 ````markdown
 ### Task N: [Component Name]
@@ -170,7 +196,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+**4. Review Focus:** Check implied input classes and failure modes. Put the five most consequential uncovered ones in Review Focus and assign each to a task as directed there. Leave it empty only after checking.
 
 **5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
@@ -178,10 +204,33 @@ If you find issues, fix them inline. No need to re-review — just fix and move 
 
 ## Execution Handoff
 
+### Frontier
+
+Only for `effective_profile=frontier`, share the self-reviewed plan or its link
+with the owner. Design approval alone grants no execution rights. For plan-only
+requests, stop here. If asked to review first or independent approval is
+required, wait for it.
+
+With verified execution authority from the user or an authorized Manager and
+no material change, continue without another confirmation. Keep the assigned executor and method.
+Choose routine details within that assignment. Do not ask for a mode choice
+or start a second dispatch. Only use `executing-plans` for authorized inline
+execution of a suitable written plan.
+
+If new facts change the goal, scope, key design, permissions or acceptance,
+pause the affected part. Report only the new decision and evidence to the
+Manager, or to the user if working independently. Continue unaffected,
+authorized work. The Manager escalates decisions outside their mandate.
+
+### Full and unresolved profiles
+
+For implementation requests, retain the original handoff below. Stop at
+delivery for plan-only requests.
+
 After saving and self-reviewing the plan, link it for your human partner
 to read. If they have already explicitly supplied an execution method, ask
-them to review the plan and confirm it captures what they want; wait for that
-review before implementation, then use the preserved method. Otherwise, ask
+them to review the plan and confirm it captures what they want.
+Then wait for that review before implementation and use the preserved method. Otherwise, ask
 them to review the plan and choose an execution method before implementation.
 
 **When no execution method has already been supplied:**

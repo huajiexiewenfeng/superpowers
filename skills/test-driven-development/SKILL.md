@@ -5,6 +5,16 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-Driven Development (TDD)
 
+**Choose before editing.** Only with `effective_profile=frontier`, use
+[frontier checks](../using-superpowers/references/frontier-checks.md) to decide
+per task. Prefer TDD for complex logic and reproducible bugs. Honor mandatory
+TDD. Otherwise, where existing tests suffice or test-first is impractical,
+you may verify directly without permission or duplicate tests. In that case
+stop here and apply superpowers:verification-before-completion.
+
+The discipline below applies once TDD is selected or required. An existing
+test that you see fail for the right reason can supply RED.
+
 ## Overview
 
 Write the test first. Watch it fail. Write minimal code to pass.
@@ -14,6 +24,8 @@ Write the test first. Watch it fail. Write minimal code to pass.
 **Violating the letter of the rules is violating the spirit of the rules.**
 
 ## When to Use
+
+### Full and unresolved profiles only
 
 **Always:**
 - New features
@@ -175,10 +187,17 @@ npm test path/to/test.test.ts
 
 Confirm:
 - Test passes
-- Other tests still pass
-- Output pristine (no errors, warnings)
+- Other tests in scope still pass
+- Inspect errors and warnings (full requires pristine output)
 
 **Test fails?** Fix code, not test.
+
+**Frontier:** Verify affected behavior, boundaries and callers using the
+scope and failure rules in frontier checks. TDD alone never requires a
+repository suite. Reuse valid evidence for unchanged checks. Report unrelated
+failures, and keep any failed mandatory gate open.
+
+#### Full only
 
 **Other tests fail?** Fix now.
 
@@ -292,18 +311,19 @@ Extract validation for multiple fields if needed.
 
 ## Verification Checklist
 
-Before marking work complete:
+Before claiming TDD completion:
 
 - [ ] Every new function/method has a test
 - [ ] Watched each test fail before implementing
 - [ ] Each test failed for expected reason (feature missing, not typo)
 - [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
+- [ ] Frontier — affected checks and required gates pass, failures and gaps disclosed
+- [ ] Full — all tests pass with pristine output (no errors, warnings)
 - [ ] Tests use real code (mocks only if unavoidable)
 - [ ] Edge cases and errors covered
 
-Can't check all boxes? You skipped TDD. Start over.
+Missing a required RED or GREEN? Start the TDD cycle over. Resolve missing
+checks for the applicable profile before claiming completion.
 
 ## When Stuck
 
@@ -318,7 +338,7 @@ Can't check all boxes? You skipped TDD. Start over.
 
 Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
 
-Never fix bugs without a test.
+For a TDD task, never fix bugs without a test.
 
 ## Final Rule
 
@@ -327,4 +347,4 @@ Production code → test exists and failed first
 Otherwise → not TDD
 ```
 
-No exceptions without your human partner's permission.
+Once TDD is required, no exceptions without your human partner's permission.
